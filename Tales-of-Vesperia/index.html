@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a2b">
+  <title>Vesperia — Guía local</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#inicio" aria-label="Vesperia, inicio">
+        <span class="brand-mark">V</span>
+        <span><b>VESPERIA</b><small>GUÍA DE AVENTURA</small></span>
+      </a>
+      <div class="side-label">BIBLIOTECA</div>
+      <nav class="main-nav" aria-label="Secciones">
+        <button class="nav-item active" data-view="inicio"><span>⌂</span> Inicio</button>
+        <button class="nav-item" data-view="personajes"><span>♙</span> Personajes</button>
+        <button class="nav-item" data-view="artes"><span>✧</span> Artes</button>
+        <button class="nav-item" data-view="habilidades"><span>✦</span> Habilidades</button>
+        <button class="nav-item" data-view="armas"><span>⚔</span> Armas</button>
+        <button class="nav-item" data-view="misiones"><span>◇</span> Misiones secundarias</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="offline-dot"></span> Disponible sin conexión<small>Contenido guardado en este equipo</small></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs">VESPERIA <span>/</span> <b id="crumb">INICIO</b></div>
+        <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Buscar personajes, artes, armas..." autocomplete="off"><kbd>Ctrl K</kbd></label>
+        <button class="avatar" title="Guía personal">G</button>
+      </header>
+
+      <section id="view-home" class="view">
+        <div class="hero">
+          <div class="hero-copy"><div class="eyebrow"><i></i> GUÍA PERSONAL · EDICIÓN DEFINITIVA</div>
+            <h1>Tu aventura,<br><em>siempre a mano.</em></h1>
+            <p>Una guía personal de Tales of Vesperia. Consulta personajes, artes, equipo y secretos incluso cuando estés sin conexión.</p>
+            <button class="primary-btn" data-view="personajes">Explorar personajes <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-label="Emblema de Tales of Vesperia"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><img class="hero-logo" src="Imagen/logo.png" alt="Emblema de Tales of Vesperia"><div class="hero-caption">EL DESTINO<br>SE FORJA EN EL VIAJE</div></div>
+          <div class="hero-index">01 <span>—</span> 04</div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow muted">EMPIEZA AQUÍ</div><h2>Explora la guía</h2></div><span class="subtle">Tu referencia rápida para el viaje</span></div>
+        <div class="category-grid">
+          <button class="category-card character-card" data-view="personajes"><span class="card-icon">♙</span><span class="card-count">09 EN EL GRUPO</span><b>Personajes</b><small>Perfiles, estadísticas y roles</small><span class="card-arrow">↗</span></button>
+          <button class="category-card art-card" data-view="artes"><span class="card-icon">✧</span><span class="card-count">COMBATE</span><b>Artes</b><small>Consulta y aprende cada arte</small><span class="card-arrow">↗</span></button>
+          <button class="category-card skill-card" data-view="habilidades"><span class="card-icon">✦</span><span class="card-count">PERSONALIZACIÓN</span><b>Habilidades</b><small>Efectos y requisitos de cada habilidad</small><span class="card-arrow">↗</span></button>
+          <button class="category-card weapon-card" data-view="armas"><span class="card-icon">⚔</span><span class="card-count">EQUIPO</span><b>Armas</b><small>Encuentra tu próximo equipo</small><span class="card-arrow">↗</span></button>
+          <button class="category-card quest-card" data-view="misiones"><span class="card-icon">◇</span><span class="card-count">SECRETOS DEL MUNDO</span><b>Misiones secundarias</b><small>Historias que esperan ser halladas</small><span class="card-arrow">↗</span></button>
+        </div>
+        <div class="notice"><span>i</span><p><b>Tu guía, a tu ritmo.</b> Esta aplicación funciona localmente. El contenido mostrado es una plantilla inicial que puedes ampliar con tus notas y datos.</p></div>
+      </section>
+
+      <section id="view-personajes" class="view hidden">
+        <div class="page-heading"><div><div class="eyebrow muted">EL GRUPO</div><h1>Personajes</h1><p>Conoce a quienes te acompañan en el viaje.</p></div><span class="result-count">9 PERSONAJES</span></div>
+        <div class="character-layout"><div id="character-list" class="character-list"></div><article id="character-detail" class="detail-panel"></article></div>
+      </section>
+      <section id="view-artes" class="view hidden">
+        <div class="page-heading"><div><div class="eyebrow muted">COMBATE</div><h1>Artes</h1><p>Consulta artes por personaje, tipo, coste de TP y atributo.</p><small class="source-note">Artes alteradas: GameFAQs, guía de MaiShinobimasu (actualizada el 13/09/2023). Artes iniciales, niveles y otros datos: ToV_DE_artes_guide.txt (Xbox 360, 2008) y ToV_DE_Guide.txt; pendientes de contrastar con Definitive Edition.</small></div><span id="arts-count" class="result-count"></span></div>
+        <div class="filter-row arts-filters">
+          <label>Personaje <select id="arts-character"><option value="">Todos</option></select></label>
+          <label>Tipo <select id="arts-type"><option value="">Todos</option></select></label>
+        </div>
+        <div class="table-wrap artes-table-wrap"><table><thead><tr><th>ARTE</th><th>PERSONAJE</th><th>TIPO</th><th>TP</th><th>ATRIBUTO</th><th>CÓMO SE OBTIENE</th><th>DESCRIPCIÓN</th></tr></thead><tbody id="arts-table"></tbody></table></div>
+      </section>
+      <section id="view-habilidades" class="view hidden">
+        <div class="page-heading"><div><div class="eyebrow muted">PERSONALIZACIÓN</div><h1>Habilidades</h1><p>Consulta efectos, coste en SP, aprendizaje y armas que las enseñan.</p><small class="source-note">Fuente: ToV_DE_skill_guide.txt (Xbox 360, 2009). Cubre siete personajes; no incluye Patty ni Flynn. Puede haber diferencias con Definitive Edition.</small></div><span id="skills-count" class="result-count"></span></div>
+        <div class="filter-row arts-filters"><label>Personaje <select id="skills-character"><option value="">Todos</option></select></label><label>Categoría <select id="skills-category"><option value="">Todas</option></select></label></div>
+        <div class="table-wrap skills-table-wrap"><table><thead><tr><th>CATEGORÍA</th><th>HABILIDAD</th><th>PERSONAJE</th><th>SP</th><th>LP</th><th>SÍMBOLO</th><th>EFECTO</th><th>APRENDER DE</th></tr></thead><tbody id="skills-table"></tbody></table></div>
+      </section>
+      <section id="view-armas" class="view hidden">
+        <div class="page-heading"><div><div class="eyebrow muted">EQUIPO</div><h1>Armas</h1><p>Consulta armas, personajes, dónde conseguirlas y las habilidades que enseñan.</p><small class="source-note">Fuente: Collector's Book, guía de MaiShinobimasu para Definitive Edition (GameFAQs, actualizada el 13/09/2023). Se incluyen armas principales y secundarias. Las habilidades se enlazan desde ToV_DE_skill_guide.txt (Xbox 360, 2009), que no incluye Flynn ni Patty. Si esa guía no distingue una variante α/β, la tabla lo señala. La entrada de Sanctuary aparece como usable por Estelle; el Collector Book repite ahí el nombre del arma.</small></div><span id="weapons-count" class="result-count"></span></div>
+        <div class="filter-row arts-filters"><label>Personaje <select id="weapons-character"><option value="">Todos</option></select></label><label>Tipo <select id="weapons-category"><option value="">Todas</option><option value="Arma principal">Armas principales</option><option value="Arma secundaria">Armas secundarias</option></select></label></div>
+        <div class="table-wrap weapons-table-wrap"><table><thead><tr><th>ARMA</th><th>CATEGORÍA</th><th>USABLE POR</th><th>DÓNDE SE OBTIENE</th><th>HABILIDADES QUE ENSEÑA</th></tr></thead><tbody id="weapons-table"></tbody></table></div>
+      </section>
+      <section id="view-misiones" class="view hidden">
+        <div class="page-heading"><div><div class="eyebrow muted">EXPLORACIÓN</div><h1>Misiones secundarias</h1><p>Guarda pistas para las historias opcionales del mundo.</p></div></div>
+        <div class="quest-list" id="quests-list"></div>
+      </section>
+      <footer><span>VESPERIA <b>·</b> GUÍA PERSONAL</span><span>Hecha para acompañar tu aventura <i>✧</i></span></footer>
+    </main>
+  </div>
+  <script src="arts-data.js"></script>
+  <script src="arts-learning.js"></script>
+  <script src="altered-artes-data.js"></script>
+  <script src="skills-data.js"></script>
+  <script src="weapons-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

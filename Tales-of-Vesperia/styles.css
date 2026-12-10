@@ -1,0 +1,1094 @@
+/* Colores globales: cambia estos valores para ajustar la paleta de toda la app. */
+:root {
+  --ink: #182238;
+  --muted: #8a90a0;
+  --line: #e9e9eb;
+  --paper: #fff;
+  --canvas: #f8f8f7;
+  --gold: #c49756;
+  --navy: #111a2b;
+}
+
+/* Configuración base y tipografía general. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 17px 'Trebuchet MS', Arial, sans-serif;
+}
+
+/* Contenedor y estructura principal de la aplicación. */
+.app-shell {
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 245px;
+  background: var(--navy);
+  color: #fff;
+  padding: 31px 20px;
+  display: flex;
+  flex-direction: column;
+  z-index: 3;
+}
+
+/* Marca y título del menú lateral. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #fff;
+  text-decoration: none;
+  margin: 1px 0 55px 5px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #c9a46f;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #d7b783;
+  font: 40px Georgia, serif;
+}
+
+.brand b {
+  display: block;
+  letter-spacing: 2.7px;
+  font-size: 20px;
+}
+
+.brand small {
+  display: block;
+  color: #99a1b1;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-top: 12px;
+}
+
+/* Etiqueta y botones de navegación del menú lateral. */
+.side-label {
+  color: #727e91;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  margin: 0 0 14px 12px;
+}
+
+.main-nav {
+  display: grid;
+  gap: 5px;
+}
+
+.nav-item {
+  border: 0;
+  background: none;
+  color: #adb4c0;
+  text-align: left;
+  padding: 12px;
+  border-radius: 7px;
+  font: 500 16px 'Trebuchet MS', Arial, sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.nav-item span {
+  font-size: 18px;
+  width: 18px;
+  text-align: center;
+  color: #9aa4b4;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: #202b3f;
+  color: white;
+}
+
+.nav-item.active span {
+  color: #d2ae7c;
+}
+
+/* Estado de conexión que aparece al pie del menú lateral. */
+.sidebar-bottom {
+  margin-top: auto;
+  border-top: 1px solid #30394a;
+  padding: 17px 4px 0;
+  color: #d2d8df;
+  font-size: 10px;
+}
+
+.sidebar-bottom small {
+  display: block;
+  color: #818b9c;
+  margin: 7px 0 0 17px;
+  font-size: 9px;
+}
+
+.offline-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #85b69b;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+/* Área principal: barra superior, búsqueda y contenido. */
+.main-content {
+  margin-left: 245px;
+  max-width: 1700px;
+  padding: 0 54px;
+}
+
+.topbar {
+  height: 83px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  gap: 20px;
+}
+
+/* Ruta de navegación y buscador de la barra superior. */
+.breadcrumbs {
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  color: #858b98;
+}
+
+.breadcrumbs span {
+  padding: 0 11px;
+  color: #c7c8cb;
+}
+
+.breadcrumbs b {
+  font-weight: 600;
+  color: #313b4d;
+}
+
+.search-box {
+  width: min(380px, 42vw);
+  height: 36px;
+  border: 1px solid #e7e7e8;
+  background: white;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  color: #858b98;
+  gap: 8px;
+}
+
+.search-box > span {
+  font-size: 20px;
+}
+
+.search-box input {
+  border: 0;
+  outline: 0;
+  width: 100%;
+  font: 11px 'Trebuchet MS', Arial, sans-serif;
+  color: var(--ink);
+}
+
+.search-box kbd {
+  white-space: nowrap;
+  background: #f5f5f5;
+  border: 1px solid #eee;
+  border-radius: 3px;
+  padding: 3px 5px;
+  font: 9px 'Trebuchet MS', Arial, sans-serif;
+  color: #9296a0;
+}
+
+/* Icono de perfil de la esquina superior. */
+.avatar {
+  border: 0;
+  background: #e8e1d8;
+  color: #665743;
+  border-radius: 50%;
+  width: 31px;
+  height: 31px;
+  font: 600 12px 'Trebuchet MS';
+  cursor: pointer;
+}
+
+/* Secciones de contenido y clase para ocultar secciones inactivas. */
+.view {
+  min-height: calc(100vh - 145px);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Portada de inicio y texto principal. */
+.hero {
+  margin-top: 30px;
+  height: 334px;
+  background: #131d30;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  display: flex;
+}
+
+.hero-copy {
+  padding: 43px 0 35px 47px;
+  width: 58%;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  font-weight: 600;
+}
+
+.eyebrow i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #cba874;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+
+.hero h1,
+.page-heading h1 {
+  font: 500 39px/1.16 Georgia, serif;
+  letter-spacing: -0.5px;
+  margin: 20px 0 13px;
+}
+
+.hero h1 em {
+  color: #d9bd92;
+}
+
+.hero-copy p {
+  color: #b6bfcd;
+  font-size: 11px;
+  line-height: 1.8;
+  max-width: 365px;
+  margin: 0 0 20px;
+}
+
+.primary-btn {
+  background: #c29a64;
+  border: 0;
+  border-radius: 3px;
+  color: #fff;
+  padding: 11px 15px;
+  font: 600 10px 'Trebuchet MS', Arial, sans-serif;
+  cursor: pointer;
+}
+
+.primary-btn span {
+  margin-left: 15px;
+}
+
+/* Círculos decorativos y emblema de la portada. */
+.hero-art {
+  position: absolute;
+  right: 7%;
+  top: -55px;
+  width: 400px;
+  height: 420px;
+  border: 1px solid #28354b;
+  border-radius: 50%;
+  opacity: 0.9;
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid #39445a;
+  border-radius: 50%;
+  inset: 34px;
+  transform: rotate(-28deg) scaleX(0.65);
+}
+
+.orbit-two {
+  inset: 77px;
+  transform: rotate(31deg) scaleX(0.76);
+  border-color: #303e54;
+}
+
+.hero-logo {
+  position: absolute;
+  z-index: 1;
+  left: 65px;
+  top: 48px;
+  width: 270px;
+  height: 270px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 24px #d5b87955);
+}
+
+
+
+.hero-caption {
+  position: absolute;
+  bottom: 69px;
+  left: 143px;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-align: center;
+  color: #d6c09d;
+  line-height: 1.8;
+}
+
+.hero-index {
+  position: absolute;
+  right: 28px;
+  bottom: 20px;
+  color: #cbb48d;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.hero-index span {
+  color: #748096;
+  padding: 0 6px;
+}
+
+/* Encabezados y tarjetas de categorías en la página de inicio. */
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin: 30px 0 16px;
+}
+
+.muted {
+  color: #a09b91;
+}
+
+.section-heading h2 {
+  font: 500 23px Georgia, serif;
+  margin: 7px 0 0;
+}
+
+.subtle {
+  font-size: 10px;
+  color: #9699a2;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 13px;
+}
+
+.skill-card .card-icon,
+.skill-card .card-arrow {
+  color: #8296b4;
+}
+
+.category-card {
+  height: 155px;
+  position: relative;
+  border: 1px solid #ecebed;
+  background: white;
+  border-radius: 5px;
+  text-align: left;
+  padding: 16px;
+  cursor: pointer;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.category-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px #16233a0c;
+}
+
+.card-icon {
+  display: block;
+  color: #b79566;
+  font-size: 20px;
+  margin-bottom: 11px;
+}
+
+.card-count {
+  position: absolute;
+  right: 12px;
+  top: 18px;
+  font-size: 7px;
+  letter-spacing: 0.8px;
+  color: #a0a2a8;
+}
+
+.category-card b {
+  display: block;
+  font: 500 15px Georgia, serif;
+  margin-bottom: 5px;
+}
+
+.category-card small {
+  color: #858a95;
+  font-size: 9px;
+}
+
+.card-arrow {
+  position: absolute;
+  bottom: 14px;
+  right: 15px;
+  color: #a08761;
+}
+
+/* Aviso informativo bajo las tarjetas de inicio. */
+.notice {
+  margin-top: 16px;
+  background: #f1eee8;
+  border: 1px solid #ebe6dc;
+  border-radius: 4px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #656b75;
+}
+
+.notice > span {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #c4a477;
+  color: #fff;
+  text-align: center;
+  font: 600 10px/16px serif;
+}
+
+.notice p {
+  margin: 0;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.notice b {
+  color: #364052;
+}
+
+/* Encabezados compartidos por las páginas de contenido. */
+.page-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin: 43px 0 23px;
+}
+
+.page-heading h1 {
+  font-size: 36px;
+  margin: 9px 0 6px;
+}
+
+.page-heading p {
+  margin: 0;
+  color: #818793;
+  font-size: 11px;
+}
+
+.result-count {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #8f9197;
+  padding-bottom: 5px;
+}
+
+/* Nota que identifica la fuente y su alcance de versión. */
+.source-note {
+  display: block;
+  margin-top: 8px;
+  color: #9699a2;
+  font-size: 11px;
+}
+
+/* Lista de personajes y panel con los datos del seleccionado. */
+.character-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 18px;
+}
+
+.character-list {
+  display: grid;
+  gap: 7px;
+  align-content: start;
+}
+
+.character-row {
+  border: 1px solid #e9e8e7;
+  background: white;
+  padding: 11px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 4px;
+  color: var(--ink);
+}
+
+.character-row.selected {
+  border-color: #c2a276;
+  box-shadow: 0 0 0 1px #c2a27622;
+}
+
+.character-portrait {
+  overflow: hidden;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #27354e, #bea77f);
+  color: white;
+  font: 17px Georgia, serif;
+}
+
+.character-row b {
+  font: 500 13px Georgia, serif;
+  display: block;
+}
+
+.character-row small {
+  display: block;
+  color: #9296a0;
+  font-size: 9px;
+  margin-top: 4px;
+}
+
+.portrait-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+  transform: scale(2.2);
+}
+
+.portrait-image--repede {
+  object-position: center center;
+  transform: scale(1.8);
+}
+/* Presentación de estadísticas, perfil y artes del personaje. */
+.detail-panel {
+  background: white;
+  border: 1px solid #e9e8e7;
+  min-height: 460px;
+  padding: 26px;
+  border-radius: 4px;
+}
+
+.detail-head {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 19px;
+}
+
+.detail-portrait {
+  overflow: hidden;
+  height: 70px;
+  width: 70px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%, #d7c29f, #33425a 75%);
+  color: white;
+  font: 35px Georgia, serif;
+}
+
+.detail-head h2 {
+  font: 500 27px Georgia, serif;
+  margin: 0 0 6px;
+}
+
+.detail-head p {
+  margin: 0;
+  color: #9296a0;
+  font-size: 10px;
+}
+
+.detail-block {
+  padding: 19px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.detail-block h3 {
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  color: #a18a68;
+  margin: 0 0 10px;
+}
+
+.detail-block p {
+  font-size: 11px;
+  color: #626a77;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.stat-row {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  background: #f6f5f3;
+  border-radius: 3px;
+  padding: 9px 13px;
+  min-width: 85px;
+}
+
+.stat small {
+  display: block;
+  font-size: 8px;
+  color: #91949c;
+  letter-spacing: 0.6px;
+}
+
+.stat b {
+  display: block;
+  font: 14px Georgia, serif;
+  margin-top: 4px;
+}
+
+/* Filtros reutilizados en las secciones de artes y armas. */
+.filter-row {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+/* Selectores para filtrar el compendio de artes. */
+.arts-filters label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #777e89;
+  font-size: 12px;
+}
+
+.arts-filters select {
+  min-width: 150px;
+  padding: 8px 12px;
+  border: 1px solid #e8e7e6;
+  border-radius: 20px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+
+.filter-chip {
+  background: white;
+  border: 1px solid #e8e7e6;
+  border-radius: 20px;
+  padding: 8px 13px;
+  font: 16px 'Trebuchet MS', Arial, sans-serif;
+  color: #777e89;
+  cursor: pointer;
+}
+
+.filter-chip.selected,
+.filter-chip:hover {
+  background: #1b263a;
+  color: white;
+  border-color: #1b263a;
+}
+
+/* Tabla de artes y etiquetas de tipo. */
+.table-wrap {
+  overflow: auto;
+  background: white;
+  border: 1px solid #e9e8e7;
+  border-radius: 4px;
+}
+
+/* Mantiene visibles los encabezados de habilidades durante el scroll de página. */
+.skills-table-wrap {
+  overflow: visible;
+}
+
+.skills-table-wrap th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fbfaf9;
+}
+
+/* Mantiene visible el encabezado del catálogo de armas durante el scroll. */
+.weapons-table-wrap {
+  overflow: visible;
+}
+
+.weapons-table-wrap th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fbfaf9;
+}
+
+.weapons-table-wrap td {
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.weapons-table-wrap td:last-child div + div {
+  margin-top: 4px;
+}
+/* Mantiene visibles los encabezados de artes durante el scroll de página. */
+.artes-table-wrap {
+  overflow: visible;
+}
+
+.artes-table-wrap th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fbfaf9;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th {
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #9699a1;
+  background: #fbfaf9;
+  padding: 13px 15px;
+}
+
+td {
+  font-size: 10px;
+  color: #626a77;
+  padding: 14px 15px;
+  border-top: 1px solid #f0efee;
+}
+
+td:first-child {
+  color: #283348;
+  font-weight: 600;
+}
+
+.tag {
+  font-size: 8px;
+  border-radius: 12px;
+  background: #f0ece5;
+  color: #907750;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+
+/* Tarjetas de armas. */
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+}
+
+.data-card {
+  background: white;
+  border: 1px solid #e9e8e7;
+  border-radius: 4px;
+  padding: 16px;
+}
+
+.data-card .weapon-symbol {
+  color: #b79566;
+  font-size: 19px;
+}
+
+.data-card h3 {
+  font: 500 15px Georgia, serif;
+  margin: 10px 0 5px;
+}
+
+.data-card p {
+  font-size: 10px;
+  color: #8c919a;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Lista de misiones secundarias. */
+.quest-list {
+  display: grid;
+  gap: 9px;
+}
+
+.quest-card-row {
+  background: white;
+  border: 1px solid #e9e8e7;
+  border-radius: 4px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.quest-symbol {
+  width: 32px;
+  height: 32px;
+  background: #f1eee8;
+  color: #a88859;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 15px;
+}
+
+.quest-card-row h3 {
+  font: 500 14px Georgia, serif;
+  margin: 0 0 5px;
+}
+
+.quest-card-row p {
+  font-size: 10px;
+  color: #858b95;
+  margin: 0;
+}
+
+.quest-card-row small {
+  font-size: 8px;
+  letter-spacing: 0.7px;
+  color: #a18b68;
+}
+
+/* Pie de página de la aplicación. */
+footer {
+  height: 62px;
+  border-top: 1px solid var(--line);
+  margin-top: 27px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #9699a0;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+footer b,
+footer i {
+  color: #b49161;
+}
+
+footer i {
+  font-size: 13px;
+  font-style: normal;
+  margin-left: 5px;
+}
+
+/* Ajustes para ventanas medianas y tabletas. */
+@media (max-width: 1050px) {
+  .sidebar {
+    width: 205px;
+  }
+
+  /* Área principal: barra superior, búsqueda y contenido. */
+.main-content {
+    margin-left: 205px;
+    padding: 0 28px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Círculos decorativos y emblema de la portada. */
+.hero-art {
+    right: -5%;
+  }
+
+  /* Lista de personajes y panel con los datos del seleccionado. */
+.character-layout {
+    grid-template-columns: 220px 1fr;
+  }
+}
+
+/* Ajustes para pantallas pequeñas y teléfonos. */
+@media (max-width: 700px) {
+  .sidebar {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 12px 15px;
+    display: block;
+  }
+
+  /* Marca y título del menú lateral. */
+.brand {
+    margin: 0;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .sidebar .side-label,
+  .sidebar .main-nav,
+  /* Estado de conexión que aparece al pie del menú lateral. */
+.sidebar-bottom {
+    display: none;
+  }
+
+  /* Área principal: barra superior, búsqueda y contenido. */
+.main-content {
+    margin: 0;
+    padding: 0 15px;
+  }
+
+  .topbar {
+    height: 59px;
+  }
+
+  /* Ruta de navegación y buscador de la barra superior. */
+.breadcrumbs {
+    display: none;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  /* Portada de inicio y texto principal. */
+.hero {
+    height: 370px;
+    margin-top: 15px;
+  }
+
+  .hero-copy {
+    padding: 34px 23px;
+    width: 100%;
+    align-self: flex-start;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .hero-copy p {
+    max-width: 285px;
+  }
+
+  /* Círculos decorativos y emblema de la portada. */
+.hero-art {
+    top: 160px;
+    right: -95px;
+    transform: scale(0.68);
+    transform-origin: top right;
+    opacity: 0.55;
+  }
+
+  .hero-index {
+    display: none;
+  }
+
+  /* Encabezados y tarjetas de categorías en la página de inicio. */
+.section-heading {
+    margin-top: 25px;
+  }
+
+  .subtle {
+    display: none;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .category-card {
+    height: 145px;
+    padding: 12px;
+  }
+
+  .card-count {
+    font-size: 6px;
+  }
+
+  /* Lista de personajes y panel con los datos del seleccionado. */
+.character-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .character-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .character-row {
+    padding: 8px;
+    gap: 7px;
+  }
+
+  .character-portrait {
+  overflow: hidden;
+    width: 32px;
+    height: 32px;
+  }
+
+
+  /* Presentación de estadísticas, perfil y artes del personaje. */
+
+.detail-panel {
+    padding: 17px;
+  }
+
+  /* Encabezados compartidos por las páginas de contenido. */
+.page-heading {
+    margin: 28px 0 18px;
+  }
+
+  .page-heading h1 {
+    font-size: 31px;
+  }
+
+  /* Tarjetas de armas. */
+.data-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .quest-card-row {
+    grid-template-columns: 30px 1fr;
+  }
+
+  .quest-card-row > small {
+    grid-column: 2;
+  }
+
+  /* Filtros reutilizados en las secciones de artes y armas. */
+.filter-row {
+    overflow: auto;
+  }
+
+  .filter-chip {
+    white-space: nowrap;
+  }
+
+  /* Pie de página de la aplicación. */
+footer {
+    font-size: 7px;
+  }
+}
+
