@@ -24,6 +24,7 @@ body {
 /* Contenedor y estructura principal de la aplicación. */
 .app-shell {
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .sidebar {
@@ -932,7 +933,7 @@ footer i {
     position: static;
     width: auto;
     height: auto;
-    padding: 12px 15px;
+    padding: max(12px, env(safe-area-inset-top)) 15px 10px;
     display: block;
   }
 
@@ -947,16 +948,36 @@ footer i {
   }
 
   .sidebar .side-label,
-  .sidebar .main-nav,
   /* Estado de conexión que aparece al pie del menú lateral. */
 .sidebar-bottom {
     display: none;
   }
 
+  .main-nav {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    margin: 12px -15px -10px;
+    padding: 0 15px 10px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .main-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-item {
+    flex: 0 0 auto;
+    padding: 9px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
   /* Área principal: barra superior, búsqueda y contenido. */
 .main-content {
     margin: 0;
-    padding: 0 15px;
+    padding: 0 15px max(16px, env(safe-area-inset-bottom));
   }
 
   .topbar {
@@ -970,6 +991,10 @@ footer i {
 
   .search-box {
     width: 100%;
+  }
+
+  .search-box kbd {
+    display: none;
   }
 
   /* Portada de inicio y texto principal. */

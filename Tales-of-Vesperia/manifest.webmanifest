@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Tales of Vesperia — Guía personal",
+  "short_name": "Vesperia",
+  "description": "Guía personal de Tales of Vesperia, disponible sin conexión.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8f8f7",
+  "theme_color": "#111a2b",
+  "icons": [
+    {
+      "src": "./Imagen/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
